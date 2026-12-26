@@ -5,6 +5,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.5.1] - 2026-12-26
+
+### Changed
+
+- pi-durable 1.12.0, pi-ai 1.12.0 and chord 1.12.0, with the declared peers moved to `~1.12.0` and the dev pins to `1.12.0` — the shape a 1.12.0 host requires, since its loader quarantines an extension whose declared peer excludes the running host and treats pi-durable as an EXACT host module.
+- The dev toolchain moves with the family: TypeScript 7.1.2 and vitest 5.1.2.
+
 ## [0.5.0] - 2026-11-24
 
 ### Changed
@@ -18,7 +25,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   what makes this release installable under a 1.6.0 host.
 
 ## [0.4.4] - 2026-11-17
-
 - The @sigrun/shared peer becomes an open floor (`>=0.20.0`) instead of the
   exact `0.20.2` pin (decisions C5); 0.20.0 is the first published line
   carrying the `turns` helpers this extension imports (`typedText`,
@@ -26,24 +32,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   enforces the same floor. No runtime change.
 
 ## [0.4.3] - 2026-11-15
-
 - The @sigrun/shared peer moves to 0.20.2 (companion to sigrun-core
   0.20.2, second re-cut of 0.20.0). No runtime change.
 
 ## [0.4.2] - 2026-11-15
-
 - The @sigrun/shared peer moves to 0.20.1 (companion to sigrun-core
   0.20.1, the re-cut of 0.20.0). No runtime change.
 
 ## [0.4.1] - 2026-11-15
-
 - Release-machinery only: the v0.4.0 tag tested against the then-
   unreleased core (the shared helpers this release imports exist only
   in core 0.20.0); CI now tests against core main during the train.
   Identical code to 0.4.0.
 
 ## [0.4.0] - 2026-11-15
-
 - Recognise `sigrun.user` input entries via the shared `isUserInput`
   helper; recall searches match the typed text of an attachment-bearing
   input, never its inline attachment body.
@@ -54,14 +56,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [0.3.1] - 2026-11-12
 
 ### Added
-
 - The factory result declares the display title `Memory` (the extensions
   list and settings page show it).
 - The @sigrun/shared peer gains the 0.16.0 line (companion to core 0.16.0).
 
 
 ## [0.2.5] - 2026-11-08
-
 - CI: test against the latest released core (core-ref: release). No code change.
 
 ## [0.2.4] - 2026-11-07
@@ -112,6 +112,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   is reported in place and left unchanged, never repaired.
 
 ### Changed
+
 - Requires a sigrun core build that ships the curation-targets
   contract (P7, `curationTargets` on the extension factory result).
   That core support is unreleased at the time of this version bump, so
@@ -134,6 +135,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [0.1.2] - 2026-10-29
 ### Changed
+
 - Forward-compatible with pi-durable 1.4.0 (widened peer range). No
   behaviour change.
 
@@ -154,6 +156,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   reaching another conversation's history.
 
 ### Changed
+
 - Breaking, for a backend implementing `MemoryBackend`: `recall` now takes
   the conversation to search (`recall(query, conversationId, context)`) and
   no longer reads one process-global source, and `ObserveRecord` gained an
