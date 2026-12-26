@@ -39,7 +39,7 @@
  * event's entries surface as that conversation's recall source, so no
  * submit-boundary pass-through exists anymore.
  */
-import type { Context } from "@earendil-works/chord";
+import type { Context } from "@earendil-works/chord/context";
 import type { AssistantMessage } from "@earendil-works/pi-ai";
 import type { CurationTarget, DeclaredSettings, SettingsDeclaration } from "@sigrun/sigrun/extension";
 import type { Cursor, EntryId, EntryRecord, Extension, Page, SubmissionId } from "@earendil-works/pi-durable";

@@ -50,7 +50,7 @@ export declare function memoryWriteTool(host: MemoryHost, filesFor: MemoryFilesF
         match: Type.TString;
     }>]>>;
     reason: Type.TOptional<Type.TString>;
-}>, import("@earendil-works/chord").JsonValue>;
+}>, import("@earendil-works/chord/json").JsonValue, import("@earendil-works/chord/json").JsonValue>;
 /**
  * Build the `memory` curation target. `undo` restores through the
  * same per-user {@link MemoryFiles} (which saves the current state
