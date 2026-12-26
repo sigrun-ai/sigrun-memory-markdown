@@ -25,7 +25,7 @@
  */
 
 import type { Context } from "@earendil-works/chord/context";
-import { Type } from "typebox";
+import { arr, lit, map, obj, opt, str, union } from "@earendil-works/pi-schema";
 import { defineTool } from "@earendil-works/pi-durable";
 import type {
 	ToolExecutionApi,
@@ -58,25 +58,25 @@ export const MEMORY_GUIDANCE: readonly string[] = [
 ];
 
 /** One `ops` element's schema (the MemoryOp union, model-facing). */
-const opSchema = Type.Union([
-	Type.Object({
-		op: Type.Literal("add"),
-		text: Type.String({ description: "The entry text to append." }),
-	}),
-	Type.Object({
-		op: Type.Literal("replace"),
-		match: Type.String({
+const opSchema = union([
+	obj({
+		op: lit("add"),
+		text: str({ description: "The entry text to append." }),
+	}, { open: true }),
+	obj({
+		op: lit("replace"),
+		match: str({
 			description: "A unique substring of exactly one current entry.",
 		}),
-		text: Type.String({ description: "The entry's rewritten text." }),
-	}),
-	Type.Object({
-		op: Type.Literal("remove"),
-		match: Type.String({
+		text: str({ description: "The entry's rewritten text." }),
+	}, { open: true }),
+	obj({
+		op: lit("remove"),
+		match: str({
 			description:
 				'A unique substring of exactly one current entry, or "*" for every entry.',
 		}),
-	}),
+	}, { open: true }),
 ]);
 
 /** An explicit tool error: text the model reads and recovers from. */
@@ -118,19 +118,19 @@ export function memoryWriteTool(
 			"as one atomic batch of add/replace/remove operations. A batch that " +
 			"would land the file over its char limit is rejected with the current " +
 			"entries; retry as ONE batch that frees space and adds the new entry.",
-		parameters: Type.Object({
-			file: Type.Union([Type.Literal("user"), Type.Literal("memory")], {
+		parameters: obj({
+			file: union([lit("user"), lit("memory")], {
 				description:
 					'Which memory file: "user" (who the user is) or "memory" (environment and project facts).',
 			}),
-			ops: Type.Array(opSchema, {
+			ops: arr(opSchema, {
 				description:
 					"The batch, applied atomically: all ops land or none do.",
 			}),
-			reason: Type.Optional(
-				Type.String({ description: "Why this change is made." }),
+			reason: opt(
+				str({ description: "Why this change is made." }),
 			),
-		}),
+		}, { open: true }),
 		async execute(
 			args: {
 				file: "user" | "memory";

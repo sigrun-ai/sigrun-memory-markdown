@@ -5,13 +5,22 @@
  * applies `DEFAULT_LIMITS` and repairs malformed stored values to them,
  * which is the deleted `mergeLimits` parser's gentle-parse posture.
  */
-import { Type } from "typebox";
+import { num, obj } from "@earendil-works/pi-schema";
 import { DEFAULT_LIMITS } from "./files.js";
 /**
  * Widen a TypeBox schema to the host's structural JSON-Schema contract
  * (`SettingsJsonSchema = Readonly<Record<string, unknown>>`): TypeBox's
  * TObject carries no string index signature, but every schema it builds
  * IS a plain JSON object. The `Static` type stays on the original.
+ */
+/**
+ * Widen a pi-schema schema to the host's structural JSON-Schema contract
+ * (`SettingsJsonSchema = Readonly<Record<string, unknown>>`).
+ *
+ * The annotation is load-bearing for DECLARATION EMIT as well as for the host
+ * contract: pi-schema brands its schemas with a private `STATIC` symbol, which
+ * `tsc --declaration` cannot name in an exported const (TS4023). Naming the
+ * type here gives the emitted .d.ts something it can write.
  */
 function asJsonSchema(schema) {
     return schema;
@@ -23,7 +32,7 @@ function asJsonSchema(schema) {
  * fallback.
  */
 function budget(title, description, defaultValue) {
-    return Type.Number({
+    return num({
         title,
         description,
         exclusiveMinimum: 0,
@@ -32,8 +41,8 @@ function budget(title, description, defaultValue) {
         "x-sigrun-apply": "restart",
     });
 }
-export const MEMORY_MARKDOWN_SETTINGS_SCHEMA = asJsonSchema(Type.Object({
-    limits: Type.Object({
+export const MEMORY_MARKDOWN_SETTINGS_SCHEMA = (obj({
+    limits: obj({
         user: budget("USER", "Character budget for USER.md.", DEFAULT_LIMITS.user),
         memory: budget("MEMORY", "Character budget for MEMORY.md.", DEFAULT_LIMITS.memory),
     }, {
@@ -43,4 +52,4 @@ export const MEMORY_MARKDOWN_SETTINGS_SCHEMA = asJsonSchema(Type.Object({
         // same whole-block fallback the old parser had.
         default: { user: DEFAULT_LIMITS.user, memory: DEFAULT_LIMITS.memory },
     }),
-}));
+}, { open: true }));

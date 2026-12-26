@@ -44,7 +44,7 @@ import { rm } from "node:fs/promises";
 import type { Context } from "@earendil-works/chord/context";
 import { BACKGROUND_CONTEXT } from "@earendil-works/chord/context";
 import type { AssistantMessage } from "@earendil-works/pi-ai";
-import { Type } from "typebox";
+import { map, obj, str, unknown } from "@earendil-works/pi-schema";
 import {
 	EXPANDED_USER_KIND,
 	isUserInput,
@@ -417,9 +417,9 @@ function recallTool(backend: DegenerateMemoryBackend) {
 			"Search this conversation's durable transcript (including history " +
 			"compacted out of the live context) for messages containing the query. " +
 			"Returns the matching messages, newest first.",
-		parameters: Type.Object({
-			query: Type.String({ description: "Text to search for." }),
-		}),
+		parameters: obj({
+			query: str({ description: "Text to search for." }),
+		}, { open: true }),
 		async execute(args, api, context) {
 			// The caller's context reaches the scan so a recall cancelled with its
 			// run stops reading, rather than outliving the run that asked.

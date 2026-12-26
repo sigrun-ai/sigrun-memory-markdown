@@ -23,7 +23,6 @@
  * `maxPriorEntryLossFraction` default, 0.25) — maintenance tightens,
  * it never guts.
  */
-import { Type } from "typebox";
 import type { CurationTarget } from "@sigrun/sigrun/extension";
 import type { MemoryFilesFor, MemoryHost } from "./degenerate.js";
 /**
@@ -36,20 +35,20 @@ export declare const MEMORY_GUIDANCE: readonly string[];
  * (the loader's registered-tool check and A8's wrapping both key off
  * the registration), writing through the per-user {@link MemoryFiles}.
  */
-export declare function memoryWriteTool(host: MemoryHost, filesFor: MemoryFilesFor): import("@earendil-works/pi-durable").ToolRegistration<Type.TObject<{
-    file: Type.TUnion<[Type.TLiteral<"user">, Type.TLiteral<"memory">]>;
-    ops: Type.TArray<Type.TUnion<[Type.TObject<{
-        op: Type.TLiteral<"add">;
-        text: Type.TString;
-    }>, Type.TObject<{
-        op: Type.TLiteral<"replace">;
-        match: Type.TString;
-        text: Type.TString;
-    }>, Type.TObject<{
-        op: Type.TLiteral<"remove">;
-        match: Type.TString;
-    }>]>>;
-    reason: Type.TOptional<Type.TString>;
+export declare function memoryWriteTool(host: MemoryHost, filesFor: MemoryFilesFor): import("@earendil-works/pi-durable").ToolRegistration<import("@earendil-works/pi-schema").Schema<{
+    file: "memory" | "user";
+    ops: ({
+        op: "add";
+        text: string;
+    } | {
+        op: "replace";
+        match: string;
+        text: string;
+    } | {
+        op: "remove";
+        match: string;
+    })[];
+    reason?: string | undefined;
 }>, import("@earendil-works/chord/json").JsonValue, import("@earendil-works/chord/json").JsonValue>;
 /**
  * Build the `memory` curation target. `undo` restores through the

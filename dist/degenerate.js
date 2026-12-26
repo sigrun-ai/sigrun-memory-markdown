@@ -40,7 +40,7 @@
  * submit-boundary pass-through exists anymore.
  */
 import { rm } from "node:fs/promises";
-import { Type } from "typebox";
+import { obj, str } from "@earendil-works/pi-schema";
 import { EXPANDED_USER_KIND, isUserInput, typedText, USER_KIND, } from "@sigrun/shared/turns";
 import { AssistantEntry, defineExtension, defineTool, section, } from "@earendil-works/pi-durable";
 import { MemoryFiles, } from "./files.js";
@@ -251,9 +251,9 @@ function recallTool(backend) {
         description: "Search this conversation's durable transcript (including history " +
             "compacted out of the live context) for messages containing the query. " +
             "Returns the matching messages, newest first.",
-        parameters: Type.Object({
-            query: Type.String({ description: "Text to search for." }),
-        }),
+        parameters: obj({
+            query: str({ description: "Text to search for." }),
+        }, { open: true }),
         async execute(args, api, context) {
             // The caller's context reaches the scan so a recall cancelled with its
             // run stops reading, rather than outliving the run that asked.
